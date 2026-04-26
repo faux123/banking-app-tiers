@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "updated_at": "2026-04-26",
+  "tiers": {
+    "DEVICE_OK": [
+      {
+        "pkg": "com.chase.sig.android",
+        "name": "Chase Mobile",
+        "verified_at": "2026-04-26",
+        "notes": "US retail banking — DEVICE verdict sufficient as of verification date."
+      },
+      {
+        "pkg": "com.wf.wellsfargomobile",
+        "name": "Wells Fargo Mobile",
+        "verified_at": "2026-04-26",
+        "notes": "US retail banking — DEVICE verdict sufficient as of verification date."
+      },
+      {
+        "pkg": "com.infonow.bofa",
+        "name": "Bank of America Mobile",
+        "verified_at": "2026-04-26",
+        "notes": "US retail banking — DEVICE verdict sufficient as of verification date."
+      },
+      {
+        "pkg": "com.discoverfinancial.mobile",
+        "name": "Discover Mobile",
+        "verified_at": "2026-04-26",
+        "notes": "US retail banking — DEVICE verdict sufficient as of verification date."
+      }
+    ],
+    "STRONG_REQUIRED": [
+      {
+        "pkg": "com.revolut.revolut",
+        "name": "Revolut",
+        "verified_at": "2026-04-26",
+        "notes": "Enforces MEETS_STRONG_INTEGRITY. Will not work durably on rooted Android post 2026-04-10 RKP cutover."
+      },
+      {
+        "pkg": "com.google.android.apps.walletnfcrel",
+        "name": "Google Wallet",
+        "verified_at": "2026-04-26",
+        "notes": "Hardware-backed attestation required for tap-to-pay. Use a non-rooted device."
+      },
+      {
+        "pkg": "com.microsoft.windowsintune.companyportal",
+        "name": "Microsoft Intune Company Portal",
+        "verified_at": "2026-04-26",
+        "notes": "Enterprise compliance check requires hardware attestation."
+      }
+    ],
+    "UNCLASSIFIED": []
+  }
+}

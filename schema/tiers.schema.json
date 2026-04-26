@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/faux123/banking-app-tiers/main/schema/tiers.schema.json",
+  "title": "banking-app-tiers — tiers.json",
+  "type": "object",
+  "required": ["version", "updated_at", "tiers"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Schema version. Increment on breaking changes only."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO-8601 date of this revision."
+    },
+    "tiers": {
+      "type": "object",
+      "required": ["DEVICE_OK", "STRONG_REQUIRED", "UNCLASSIFIED"],
+      "additionalProperties": false,
+      "properties": {
+        "DEVICE_OK": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AppEntry" }
+        },
+        "STRONG_REQUIRED": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AppEntry" }
+        },
+        "UNCLASSIFIED": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AppEntry" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AppEntry": {
+      "type": "object",
+      "required": ["pkg", "name", "verified_at"],
+      "additionalProperties": false,
+      "properties": {
+        "pkg": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$",
+          "description": "Android application id. Must be a valid reverse-DNS package name."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-readable app name as shown to the FauxClock user."
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO-8601 date of last maintainer verification."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional context — verification method, edge cases, regional variants, etc."
+        }
+      }
+    }
+  }
+}
